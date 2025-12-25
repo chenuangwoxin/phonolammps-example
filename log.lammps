@@ -1,0 +1,90 @@
+LAMMPS (29 Aug 2024 - Update 3)
+units metal
+boundary p p p
+dimension 3
+atom_style atomic
+processors * * 1
+neighbor	2 bin
+neigh_modify	every 10 delay 0 check no
+
+read_data B12.lmp
+Reading data file ...
+  orthogonal box = (0 0 0) to (5.0695753 2.9287189 20)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  5 atoms
+  read_data CPU = 0.002 seconds
+#read_dump      dump.excited 0 x y z  replace yes
+
+#replicate 1 4 1
+
+pair_style  mlip  load_from=curr.almtp
+pair_coeff  * *
+
+
+
+
+fix     1 all box/relax x 0.0 y 0.0 vmax 0.001
+min_style cg
+minimize	1.0e-12	1.0e-12	10000 100000
+Switching to 'neigh_modify every 1 delay 0 check yes' setting during minimization
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 7
+  ghost atom cutoff = 7
+  binsize = 3.5, bins = 2 1 6
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair mlip, perpetual
+      attributes: full, newton on
+      pair build: full/bin/atomonly
+      stencil: full/bin/3d
+      bin: standard
+WARNING: Energy due to 3 extra global DOFs will be included in minimizer energies
+ (../min.cpp:222)
+Per MPI rank memory allocation (min/avg/max) = 4.21 | 4.21 | 4.21 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press          Volume    
+         0   0             -31.391769      0             -31.391769      4387.3582      296.94722    
+        21   0             -31.401894      0             -31.401894     -0.027916732    299.64216    
+Loop time of 0.030377 on 1 procs for 21 steps with 5 atoms
+
+99.9% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -31.3917686036038  -31.4018942832198  -31.4018942832206
+  Force two-norm initial, final = 2.0093714 1.1385149e-05
+  Force max component initial, final = 1.9250824 8.2733068e-06
+  Final line search alpha, max atom move = 1 8.2733068e-06
+  Iterations, force evaluations = 21 32
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.030079   | 0.030079   | 0.030079   |   0.0 | 99.02
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 6.139e-05  | 6.139e-05  | 6.139e-05  |   0.0 |  0.20
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0002363  |            |       |  0.78
+
+Nlocal:              5 ave           5 max           5 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:            211 ave         211 max         211 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:          250 ave         250 max         250 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 250
+Ave neighs/atom = 50
+Neighbor list builds = 0
+Dangerous builds not checked
+
+
+write_data mini.dat
+System init for write_data ...
+
+Total wall time: 0:00:00

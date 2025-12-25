@@ -1,0 +1,26 @@
+units metal
+boundary p p p
+dimension 3
+atom_style atomic
+processors * * 1
+neighbor	2 bin
+neigh_modify	every 10 delay 0 check no
+
+read_data B12.lmp
+#read_dump      dump.excited 0 x y z  replace yes 
+
+#replicate 1 4 1
+
+pair_style  mlip  load_from=curr.almtp
+pair_coeff  * *
+
+
+ 
+ 
+fix     1 all box/relax x 0.0 y 0.0 vmax 0.001
+min_style cg
+minimize	1.0e-12	1.0e-12	10000 100000
+
+
+write_data mini.dat
+

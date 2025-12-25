@@ -1,0 +1,15 @@
+units metal
+boundary p p p
+dimension 3
+atom_style atomic
+processors * * 1
+
+read_data mini.lmp
+
+
+pair_style  mlip  load_from=curr.almtp
+pair_coeff  * *
+
+
+neighbor	2 bin
+
